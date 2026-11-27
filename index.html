@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Delash Beauty City — Storefront, Spa &amp; POS</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden" role="status" aria-live="polite">
+      <span id="toast-message"></span>
+      <button type="button" id="toast-close" aria-label="Close notification">&times;</button>
+    </div>
+
+    <!-- ==================== CUSTOMER STOREFRONT & BOOKING ==================== -->
+    <div id="public-app" class="page-shell">
+      <!-- Top Announcement Strip -->
+      <div class="topbar">
+        <div class="container topbar-inner">
+          <div id="topbar-address">185, Goldies by Mount Zion</div>
+          <div class="topbar-right">
+            <span class="topbar-highlight">Automatic Wholesale Discounts on Perfumes, Oils &amp; Cosmetics!</span>
+            <span class="topbar-divider">|</span>
+            <a id="topbar-hotline" href="tel:+2348003352740">+234 800 335 2740</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sticky Header -->
+      <header class="site-header">
+        <div class="container header-inner">
+          <div class="header-left">
+            <button type="button" id="mobile-menu-btn" class="icon-btn mobile-only" aria-label="Toggle menu">
+              &#9776;
+            </button>
+            <button type="button" id="logo-home-btn" class="brand-btn">
+              <span class="brand-badge">D</span>
+              <span class="brand-text">
+                <strong id="brand-name-main">DELASH</strong>
+                <small>Beauty City</small>
+              </span>
+            </button>
+          </div>
+
+          <div id="desktop-search-wrap" class="search-wrap desktop-only">
+            <input
+              type="text"
+              id="desktop-search-input"
+              class="search-input"
+              placeholder="Search perfumes, oils, skincare, bags, kits..."
+            />
+            <button type="button" id="desktop-search-clear" class="search-clear hidden" aria-label="Clear search">&times;</button>
+          </div>
+
+          <div class="header-actions">
+            <button type="button" id="nav-store-btn" class="nav-pill active">Shop Store</button>
+            <button type="button" id="nav-booking-btn" class="nav-cta">Book Spa/Service</button>
+            <button type="button" id="open-cart-btn" class="cart-trigger" aria-label="Open shopping bag">
+              <span>&#128717;</span>
+              <span id="cart-badge" class="cart-badge hidden">0</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mobile Search -->
+        <div id="mobile-search-wrap" class="container mobile-search mobile-only">
+          <input
+            type="text"
+            id="mobile-search-input"
+            class="search-input"
+            placeholder="Search products &amp; categories..."
+          />
+        </div>
+
+        <!-- Desktop Category Strip -->
+        <div id="desktop-category-strip" class="category-strip desktop-only">
+          <div id="category-pills" class="container category-pills"></div>
+        </div>
+
+        <!-- Mobile Drawer -->
+        <div id="mobile-drawer" class="mobile-drawer hidden">
+          <div class="mobile-drawer-grid">
+            <button type="button" id="drawer-store-btn" class="btn btn-dark">Shop Catalog</button>
+            <button type="button" id="drawer-booking-btn" class="btn btn-orange-soft">Book Spa &amp; Skincare</button>
+          </div>
+          <p class="drawer-label">Shop by Category</p>
+          <div id="drawer-category-pills" class="drawer-pills"></div>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main id="public-main" class="main-content">
+        <!-- STOREFRONT VIEW -->
+        <section id="view-store">
+          <!-- Hero -->
+          <div class="hero">
+            <div class="container hero-grid">
+              <div class="hero-copy">
+                <div class="hero-tag">185, Goldies by Mount Zion &bull; Retail &amp; Wholesale</div>
+                <h1>Glow Beyond Limits at <span>Delash Beauty City</span></h1>
+                <p>
+                  Shop luxury designer perfumes, body oils, skincare kits, fashion bags &amp; creator kits—with
+                  <strong>automatic wholesale discounts</strong> when you buy in bulk, plus clinical spa &amp; skincare treatments.
+                </p>
+                <div class="hero-actions">
+                  <a href="#catalog" class="btn btn-orange">Shop Retail &amp; Wholesale &rarr;</a>
+                  <button type="button" id="hero-booking-btn" class="btn btn-white">Book Spa &amp; Skin Consultation</button>
+                </div>
+                <div class="hero-metrics">
+                  <div>
+                    <strong class="metric-orange">14+</strong>
+                    <span>Curated Categories</span>
+                  </div>
+                  <div>
+                    <strong>Auto-Tier</strong>
+                    <span>Wholesale Cart Pricing</span>
+                  </div>
+                  <div>
+                    <strong class="metric-orange">In-Store/Home</strong>
+                    <span>Spa &amp; Skin Specialists</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="hero-card">
+                <div class="hero-card-head">
+                  <span>Featured Spa &amp; Skin Services</span>
+                  <small>In-Store or Hotel/Home</small>
+                </div>
+                <div id="hero-services-list" class="hero-service-list"></div>
+                <button type="button" id="hero-all-services-btn" class="hero-card-btn">
+                  View All 6 Services &amp; Book Slot &rarr;
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Catalog -->
+          <div id="catalog" class="container catalog-section">
+            <div class="catalog-header">
+              <div>
+                <span class="eyebrow">Delash Storefront</span>
+                <h2 id="catalog-heading">All Beauty &amp; Lifestyle Products</h2>
+              </div>
+
+              <div class="catalog-filters">
+                <select id="filter-category" class="select-control" aria-label="Filter by category"></select>
+                <select id="filter-price" class="select-control" aria-label="Filter by price">
+                  <option value="all">All Prices</option>
+                  <option value="under15k">Under &#8358;15,000</option>
+                  <option value="15kto30k">&#8358;15,000 &ndash; &#8358;30,000</option>
+                  <option value="above30k">Above &#8358;30,000</option>
+                </select>
+                <select id="filter-sort" class="select-control" aria-label="Sort products">
+                  <option value="newest">Sort: Newest Arrivals</option>
+                  <option value="price-asc">Price: Low to High</option>
+                  <option value="price-desc">Price: High to Low</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="products-grid" class="products-grid"></div>
+          </div>
+        </section>
+
+        <!-- BOOKING VIEW -->
+        <section id="view-booking" class="container booking-section hidden">
+          <div class="booking-banner">
+            <div>
+              <span class="booking-badge">Delash Beauty City Spa &amp; Skin Clinic</span>
+              <h1>Book Luxury Spa, Dental Whitening &amp; Skin Consultations</h1>
+              <p>
+                Visit our serene studio at <strong id="booking-banner-address">185, Goldies by Mount Zion</strong>
+                or request a private Home / Hotel spa session.
+              </p>
+            </div>
+            <button type="button" id="booking-back-store-btn" class="btn btn-glass">&larr; Back to Store</button>
+          </div>
+
+          <div class="booking-grid">
+            <div class="booking-col">
+              <h2>1. Select One or More Services</h2>
+              <div id="booking-services-list" class="service-select-list"></div>
+            </div>
+
+            <form id="booking-form" class="card booking-form">
+              <h2>2. Schedule &amp; Client Information</h2>
+
+              <div class="form-row-2">
+                <div class="field">
+                  <label for="booking-date">Preferred Date *</label>
+                  <input type="date" id="booking-date" class="input-control" required />
+                </div>
+                <div class="field">
+                  <label for="booking-time">Preferred Time Slot *</label>
+                  <select id="booking-time" class="input-control">
+                    <option value="09:30 AM">09:30 AM</option>
+                    <option value="11:00 AM" selected>11:00 AM</option>
+                    <option value="12:30 PM">12:30 PM</option>
+                    <option value="02:00 PM">02:00 PM</option>
+                    <option value="03:30 PM">03:30 PM</option>
+                    <option value="05:00 PM">05:00 PM</option>
+                    <option value="06:30 PM">06:30 PM</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field">
+                <label>Service Location *</label>
+                <div class="form-row-2">
+                  <button type="button" id="loc-instore-btn" class="loc-btn active">
+                    <strong>In-Store Spa</strong>
+                    <small>185, Goldies by Mt. Zion</small>
+                  </button>
+                  <button type="button" id="loc-mobile-btn" class="loc-btn">
+                    <strong>Home / Hotel Service</strong>
+                    <small>We come to your location</small>
+                  </button>
+                </div>
+                <div id="mobile-address-wrap" class="field hidden" style="margin-top: 10px;">
+                  <label for="booking-mobile-address">Enter Hotel Name &amp; Room or Full Home Address *</label>
+                  <input
+                    type="text"
+                    id="booking-mobile-address"
+                    class="input-control"
+                    placeholder="e.g. Transcorp Hotel Room 204 or 12 Barracks Road"
+                  />
+                </div>
+              </div>
+
+              <div id="skincare-profile-box" class="skincare-box">
+                <div class="skincare-title">Skincare &amp; Consultation Profile</div>
+                <div class="field">
+                  <label>Your Skin Type</label>
+                  <div id="skin-type-buttons" class="chip-row">
+                    <button type="button" class="chip-btn" data-skin="Oily">Oily</button>
+                    <button type="button" class="chip-btn" data-skin="Dry">Dry</button>
+                    <button type="button" class="chip-btn active" data-skin="Combination">Combination</button>
+                    <button type="button" class="chip-btn" data-skin="Sensitive">Sensitive</button>
+                    <button type="button" class="chip-btn" data-skin="Normal">Normal</button>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="booking-skin-concerns">Skin Concerns / Consultation Notes</label>
+                  <textarea
+                    id="booking-skin-concerns"
+                    rows="2"
+                    class="input-control"
+                    placeholder="Describe pimples, dull skin, white patches, hyperpigmentation, or products currently used..."
+                  ></textarea>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="booking-name">Full Name *</label>
+                <input type="text" id="booking-name" class="input-control" placeholder="Your full name" required />
+              </div>
+
+              <div class="form-row-2">
+                <div class="field">
+                  <label for="booking-phone">Phone Number *</label>
+                  <input type="tel" id="booking-phone" class="input-control" placeholder="080..." required />
+                </div>
+                <div class="field">
+                  <label for="booking-whatsapp">WhatsApp Number</label>
+                  <input type="tel" id="booking-whatsapp" class="input-control" placeholder="Optional if same as phone" />
+                </div>
+              </div>
+
+              <div class="booking-submit-row">
+                <div>
+                  <small id="booking-selected-count">1 Service(s) Selected</small>
+                  <div id="booking-total-price" class="total-lg">&#8358;18,000</div>
+                </div>
+                <button type="submit" class="btn btn-orange">Confirm Appointment</button>
+              </div>
+            </form>
+          </div>
+        </section>
+      </main>
+
+      <!-- Footer -->
+      <footer class="site-footer">
+        <div class="container footer-grid">
+          <div class="footer-brand">
+            <div class="brand-inline">
+              <span class="brand-badge">D</span>
+              <div>
+                <h3>DELASH BEAUTY CITY</h3>
+                <p>Retail &bull; Wholesale &bull; Luxury Spa</p>
+              </div>
+            </div>
+            <p class="footer-desc">
+              Your premier destination for authentic designer perfumes, skincare kits, lifestyle essentials, and clinical spa treatments.
+            </p>
+            <div class="footer-socials">
+              <a href="https://instagram.com" target="_blank" rel="noreferrer">Instagram</a>
+              <a id="footer-wa-link" href="https://wa.me/2348003352740" target="_blank" rel="noreferrer">WhatsApp</a>
+              <a href="https://tiktok.com" target="_blank" rel="noreferrer">TikTok</a>
+              <a href="https://facebook.com" target="_blank" rel="noreferrer">Facebook</a>
+            </div>
+          </div>
+
+          <div>
+            <h4>Shop Categories</h4>
+            <ul id="footer-categories" class="footer-links"></ul>
+          </div>
+
+          <div>
+            <h4>Spa &amp; Consultations</h4>
+            <ul id="footer-services" class="footer-links"></ul>
+          </div>
+
+          <div class="footer-contact">
+            <h4>Visit Our Store &amp; Spa</h4>
+            <p id="footer-address">185, Goldies by Mount Zion</p>
+            <p id="footer-hotline">+234 800 335 2740</p>
+            <p id="footer-hours">Mon - Sat: 8:30 AM &ndash; 8:00 PM | Sun: 1:00 PM &ndash; 6:00 PM</p>
+          </div>
+        </div>
+
+        <div class="container footer-bottom">
+          <p>&copy; <span id="footer-year"></span> Delash Beauty City. All rights reserved.</p>
+          <a href="#/admin_2.l" id="open-admin-link" class="staff-login-link">&#128274; Staff / Admin Login</a>
+        </div>
+      </footer>
+    </div>
+
+    <!-- ==================== STAFF / ADMIN PORTAL ==================== -->
+    <div id="admin-app" class="hidden">
+      <!-- PIN Login -->
+      <div id="pin-login-screen" class="pin-screen">
+        <div class="pin-card">
+          <div class="pin-icon">&#128274;</div>
+          <h1 id="pin-business-name">Delash Beauty City</h1>
+          <p>Staff Portal &amp; Walk-In POS Authentication</p>
+
+          <div class="pin-dots" aria-hidden="true">
+            <span class="pin-dot"></span>
+            <span class="pin-dot"></span>
+            <span class="pin-dot"></span>
+            <span class="pin-dot"></span>
+          </div>
+          <p id="pin-error" class="pin-error hidden"></p>
+
+          <div class="pin-keypad">
+            <button type="button" class="pin-key" data-digit="1">1</button>
+            <button type="button" class="pin-key" data-digit="2">2</button>
+            <button type="button" class="pin-key" data-digit="3">3</button>
+            <button type="button" class="pin-key" data-digit="4">4</button>
+            <button type="button" class="pin-key" data-digit="5">5</button>
+            <button type="button" class="pin-key" data-digit="6">6</button>
+            <button type="button" class="pin-key" data-digit="7">7</button>
+            <button type="button" class="pin-key" data-digit="8">8</button>
+            <button type="button" class="pin-key" data-digit="9">9</button>
+            <button type="button" id="pin-clear-btn" class="pin-key pin-key-action">CLEAR</button>
+            <button type="button" class="pin-key" data-digit="0">0</button>
+            <button type="button" id="pin-enter-btn" class="pin-key pin-key-enter">ENTER</button>
+          </div>
+
+          <div class="pin-hints">
+            <strong>Quick Access PINs:</strong>
+            <div><span>Admin Full Access:</span> <strong id="hint-admin-pin" class="text-orange">1234</strong></div>
+            <div><span>Cashier POS Access:</span> <strong id="hint-cashier-pin" class="text-emerald">0000</strong></div>
+          </div>
+
+          <button type="button" id="pin-back-store-btn" class="link-muted">&larr; Return to Public Storefront</button>
+        </div>
+      </div>
+
+      <!-- Staff Workspace -->
+      <div id="staff-workspace" class="staff-shell hidden">
+        <aside class="staff-sidebar">
+          <div>
+            <div class="staff-brand">
+              <span class="brand-badge sm">D</span>
+              <div>
+                <p>DELASH PORTAL</p>
+                <span id="staff-role-badge" class="role-badge">ADMIN</span>
+              </div>
+            </div>
+            <nav id="staff-nav" class="staff-nav"></nav>
+          </div>
+
+          <div class="staff-footer-actions">
+            <p class="staff-signed-in">Signed in as <strong id="staff-name-label"></strong></p>
+            <button type="button" id="staff-view-store-btn" class="sidebar-btn">&#127978; View Public Storefront</button>
+            <button type="button" id="staff-logout-btn" class="sidebar-btn danger">&#128682; Lock / Switch PIN</button>
+          </div>
+        </aside>
+
+        <section id="staff-main" class="staff-main"></section>
+      </div>
+    </div>
+
+    <!-- ==================== MODALS & DRAWERS ==================== -->
+    <!-- Cart Drawer Backdrop & Panel -->
+    <div id="cart-backdrop" class="drawer-backdrop hidden"></div>
+    <aside id="cart-drawer" class="cart-drawer hidden" aria-label="Shopping cart">
+      <div class="drawer-header">
+        <div class="drawer-title">
+          <span>Shopping Bag</span>
+          <span id="drawer-item-count" class="pill-orange">0</span>
+        </div>
+        <button type="button" id="close-cart-btn" class="icon-btn-dark">&times;</button>
+      </div>
+      <div id="cart-items-container" class="drawer-body"></div>
+      <div id="cart-footer" class="drawer-footer hidden">
+        <div id="cart-savings-banner" class="savings-banner hidden">
+          <span>Wholesale Bulk Savings</span>
+          <strong id="cart-savings-amount"></strong>
+        </div>
+        <div class="cart-total-row">
+          <span>Total Amount</span>
+          <strong id="cart-subtotal-amount">&#8358;0</strong>
+        </div>
+        <button type="button" id="proceed-checkout-btn" class="btn btn-orange btn-full">Proceed to Checkout &rarr;</button>
+      </div>
+    </aside>
+
+    <!-- Generic Modal Container -->
+    <div id="modal-backdrop" class="modal-backdrop hidden">
+      <div id="modal-box" class="modal-box"></div>
+    </div>
+
+    <!-- Supabase JS v2 via ESM CDN + App Script -->
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
